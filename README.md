@@ -5,7 +5,7 @@
 <h3 align="center">A multiplayer platform for GTA VI: run your own server, build your own game modes</h3>
 
 <p align="center">
-  <a href="https://github.com/sawgrass-mp/sawgrass/actions/workflows/ci.yml"><img src="https://github.com/sawgrass-mp/sawgrass/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+ 
   <img src="https://img.shields.io/badge/rust-2024_edition-14e1f0" alt="Rust 2024 edition">
   <img src="https://img.shields.io/badge/target-4096_players-7cf000" alt="Target: 4096 players">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-proprietary-14e1f0" alt="Licence: proprietary"></a>
