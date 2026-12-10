@@ -1,0 +1,21 @@
+# An example server config: sawgrass-server --resources resources --config server.cfg
+# One directive per line; see crates/sawgrass-script/src/config.rs.
+
+set sv_hostname "Sawgrass test server"
+# What players see over each other's heads: none, name, id or name_and_id.
+set sv_nametags name_and_id
+set admin_vehicle_limit 3
+set admin_welcome "Welcome. /dv removes your car. Admins: /car, /tp, /kick, /weapon, /nametags"
+# Hold the time of day for everyone (HH:MM); without it the server's clock runs. Admins change it with /clock.
+# set admin_clock "14:00"
+
+# Resources to start, in order. Without any `ensure` line every resource in the folder starts.
+ensure hello
+ensure admin-basic
+ensure ui-demo
+
+# Admins may run every command (`command.dvany` lets /dv remove anyone's car); everyone may run the unrestricted
+# ones.
+add_ace group.admin command allow
+# Players connecting from this machine are admins (a placeholder: use your own identifiers).
+add_principal ip:127.0.0.1 group.admin

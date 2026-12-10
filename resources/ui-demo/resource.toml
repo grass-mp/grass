@@ -1,0 +1,6 @@
+# A page that opens from a command and talks to its server script (ADR 0011, task UI-5). See server/main.luau.
+description = "Web UI demo: /ui opens a page with a shared board of notes"
+api = 1
+server = ["server/main.luau"]
+files = ["html/index.html", "html/style.css", "html/app.js"]
+ui_page = "html/index.html"

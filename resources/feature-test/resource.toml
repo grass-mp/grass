@@ -1,0 +1,5 @@
+# Commands that call the resource API added on 2026-12-05 (looks, vehicle look and locks, trunks, weapons, buckets),
+# so a test server can try each one from the game's F8 box. Meant for test servers only. See resources/README.md.
+description = "Test commands for looks, vehicle looks, locks, trunks, ammo and buckets"
+api = 1
+server = ["server/main.luau"]

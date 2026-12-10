@@ -1,0 +1,4 @@
+# A sample of the resource API (ADR 0008): admin commands, convars and events. See resources/README.md.
+description = "Admin commands: /car, /dv, /tp, /kick, /weapon, /nametags"
+api = 1
+server = ["server/main.luau"]
