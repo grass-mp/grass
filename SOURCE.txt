@@ -1,0 +1,18 @@
+sawgrass_client_module.dll and sawgrass-bots.exe (build cn: build cm's content (client-34-real-jump at 6e7d8ec) with client-36-teleport-after-load at 3ed25f0 instead of 7ebe4ca (the kept teleport line also waits until the title's scripts run, with a 5 s settle; the branch now also carries remote-player-character, so the shared car of client-37 comes with it); Run-Test.ps1 writes the start line -7210 3435 7 before the start; not yet run in the game)
+
+Source:    https://github.com/sawgrass-mp/sawgrass, branch client-34-real-jump at 6e7d8ec merged locally with
+           client-36-teleport-after-load at 3ed25f0 (git merge --no-edit; not pushed). Conflicts, all both-sides-added
+           lines: game.rs GameNatives fields (loco-motion, probes, forced motion next to the five load-signal natives),
+           script.rs native-name list, its literal and the teleport-command match arm (Seat, Flag next to PedLeap,
+           PedLoco, PedStance, PedProbe, PedClimbs), teleport.rs Command variants; each resolved by keeping both sides.
+Build:     cargo build --release -p sawgrass-client-module -p sawgrass-bots, with RUSTFLAGS remapping the cargo home,
+           rustup home and checkout to CARGO_HOME, RUSTUP_HOME and sawgrass (no user paths in the DLL)
+Output:    3314176 bytes, built 2026-12-01 (sawgrass-bots.exe SHA-256 d51ba990331188ce625ba51b2540babfd9ba8b095c2ff0af5ba5b9f8a40f043e).
+SHA-256:   3e10900bfa0e50d5d71f634d15157e5e385843d32ba1dec4117d5e841e25bfb0
+
+PROTOCOL 15: no server change. Both players should run cn.
+Table: tables/1.0.2.1/functions.txt as for build cm (32ffd20's forced-motion lines and the five load-signal lines).
+
+How to test:
+   powershell -ExecutionPolicy Bypass -File D:\sawgrass_work\Play-Sawgrass.ps1 -VictoryDir <VIctory checkout>
+       -PrivateDir <this repository> -BuildName 2026-11-29-cn
